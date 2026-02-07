@@ -1,14 +1,30 @@
 package ru.yandex.practicum;
 
 import java.util.List;
+import java.util.Random;
 
-/*
-этот класс содержит в себе список слов List<String>
-    его методы похожи на методы списка, но учитывают особенности игры
-    также этот класс может содержать рутинные функции по сравнению слов, букв и т.д.
- */
 public class WordleDictionary {
+    private final List<String> words;
 
-    private List<String> words;
+    public WordleDictionary(List<String> words) {
+        this.words = words;
+    }
+
+    public String getRandomWord() {
+        Random random = new Random();
+        return words.get(random.nextInt(words.size()));
+    }
+
+    public static String normalizeWord(String word) {
+        if (word == null) {
+            return "";
+        }
+        return word.trim().toLowerCase().replace('ё', 'е');
+    }
+
+    public List<String> getWords() {
+        return words;
+    }
+
 
 }
