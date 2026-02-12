@@ -1,23 +1,106 @@
 package ru.yandex.practicum;
 
-/*
-в этом классе хранится словарь и состояние игры
-    текущий шаг
-    всё что пользователь вводил
-    правильный ответ
 
-в этом классе нужны методы, которые
-    проанализируют совпадение слова с ответом
-    предложат слово-подсказку с учётом всего, что вводил пользователь ранее
+import java.util.*;
 
-не забудьте про специальные типы исключений для игровых и неигровых ошибок
- */
 public class WordleGame {
 
     private String answer;
-
-    private int steps;
-
+    private int attempts;
     private WordleDictionary dictionary;
+    private static final int MASK_LENGTH = 5;
+    private static final String START_MASK = "-----";
+
+
+    private final Set<String> wrongWords = new HashSet<>();
+
+    public WordleGame(WordleDictionary dictionary, int attempts) {
+        this.answer = dictionary.getRandomWord();
+        this.attempts = attempts;
+        this.dictionary = dictionary;
+    }
+
+    public String wordCheck(String word) {
+        StringBuilder check = new StringBuilder();
+        for (int i = 0; i < word.length(); i++) {
+            char wordChar = word.charAt(i);
+            char answerChar = answer.charAt(i);
+            if (wordChar == answerChar) {
+                check.append("+");
+            } else if (answer.indexOf(wordChar) != -1) {
+                check.append("^");
+            } else {
+                check.append("-");
+            }
+        }
+        return check.toString();
+    }
+
+    public String getHint(String mask, Set<String> userInputs) {
+        if (mask.equals(START_MASK)) {
+            return dictionary.getRandomWord();
+        }
+
+        Set<String> allAppropriateWords = new HashSet<>(dictionary.getWords());
+        allAppropriateWords.removeAll(userInputs);
+
+        List<String> hintWords = new ArrayList<>();
+
+        for (String word : allAppropriateWords) {
+            if (!wrongWords.contains(word) && maskCheck(word, mask)) {
+                hintWords.add(word);
+            } else {
+                wrongWords.add(word);
+            }
+        }
+        if (hintWords.isEmpty()) {
+            return "";
+        } else {
+            Random random = new Random();
+            return hintWords.get(random.nextInt(hintWords.size()));
+        }
+    }
+
+    public boolean maskCheck(String word, String mask) {
+        for (int i = 0; i < MASK_LENGTH; i++) {
+            char wordChar = word.charAt(i);
+            char answerChar = answer.charAt(i);
+            char maskChar = mask.charAt(i);
+
+            switch (maskChar) {
+                case '+':
+                    if (wordChar != answerChar) {
+                        return false;
+                    }
+                    break;
+                case '^':
+                    if (!answer.contains(wordChar + "")) {
+                        return false;
+                    }
+                    break;
+                case '-':
+                    break;
+                default:
+                    return false;
+            }
+        }
+        return true;
+    }
+
+    public void countAttempt() {
+        attempts--;
+    }
+
+    public String getAnswer() {
+        return answer;
+    }
+
+    public int getAttempts() {
+        return attempts;
+    }
+
+    public void setAnswer(String answer) {
+        this.answer = answer;
+    }
 
 }
