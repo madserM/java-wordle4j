@@ -9,6 +9,8 @@ public class WordleGame {
     private int attempts;
     private WordleDictionary dictionary;
     private static final int MASK_LENGTH = 5;
+    private static final String START_MASK = "-----";
+
 
     private final Set<String> wrongWords = new HashSet<>();
 
@@ -34,17 +36,14 @@ public class WordleGame {
         return check.toString();
     }
 
-    public String getHint(String mask, List<String> userInputs) {
-        if (mask.equals("-----")) {
+    public String getHint(String mask, Set<String> userInputs) {
+        if (mask.equals(START_MASK)) {
             return dictionary.getRandomWord();
         }
 
-        List<String> allAppropriateWords = new ArrayList<>();
-        for (String word : dictionary.getWords()) {
-            if (!userInputs.contains(word)) {
-                allAppropriateWords.add(word);
-            }
-        }
+        Set<String> allAppropriateWords = new HashSet<>(dictionary.getWords());
+        allAppropriateWords.removeAll(userInputs);
+
         List<String> hintWords = new ArrayList<>();
 
         for (String word : allAppropriateWords) {

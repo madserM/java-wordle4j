@@ -6,13 +6,15 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 
 class WordleTest {
     private WordleGame wg;
     private WordleDictionary wd;
-    List<String> dictionaryList = List.of("абхаз", "абшид", "аваль", "аванс", "авеню");
+    Set<String> dictionaryList = new LinkedHashSet<>(List.of("абхаз", "абшид", "аваль", "аванс", "авеню"));
 
     @BeforeEach
     public void init() {
@@ -31,16 +33,11 @@ class WordleTest {
     @Test
     public void shouldReturnCorrectHintWord() {
         wg.setAnswer("абхаз");
-        Assertions.assertEquals("абхаз", wg.getHint("++++-", List.of("абхас")));
+        Assertions.assertEquals("абхаз", wg.getHint("++++-", new LinkedHashSet<>(List.of("абхас"))));
     }
 
     @Test
     public void shouldGetDictionary() {
         Assertions.assertEquals(dictionaryList, wd.getWords());
     }
-
-
-
-
-
 }

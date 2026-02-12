@@ -1,15 +1,12 @@
 package ru.yandex.practicum;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 
 import exceptions.LogFileException;
 import exceptions.WDLoaderException;
 
 public class Wordle {
     private static final String DICTIONARY = "words_ru.txt";
-
     private static final String START_MASK = "-----";
     private static final String WINNING_MASK = "+++++";
     private static final String STOP_WORD = "выход";
@@ -49,7 +46,7 @@ public class Wordle {
         System.out.println("++++++++++++++++++++++++++++++++++++++++++++++++++");
 
         Scanner scanner = new Scanner(System.in);
-        List<String> userWords = new ArrayList<>();
+        Set<String> userWords = new HashSet<>();
         String mask = START_MASK;
         int countUsedHint = 0;
         while (game.getAttempts() > 0) {
@@ -78,7 +75,7 @@ public class Wordle {
                     continue;
                 }
 
-            } else if (!inputWord.matches("[а-яёА-ЯЁ]{5}")) {
+            } else if (inputWord.equals("не соответствует маске")) {
                 log.addRecord("Введенное слово не состоит из 5 букв кириллицы");
                 System.out.println("Введенное слово не состоит из 5 букв кириллицы");
                 continue;
@@ -113,5 +110,4 @@ public class Wordle {
             log.addRecord("Пройгрыш. Правильное слово: " + game.getAnswer());
         }
     }
-
 }
